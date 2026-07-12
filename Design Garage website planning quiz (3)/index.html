@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet data-dc-atomics>
+  <link rel="stylesheet" href="colors_and_type.css">
+  <style>
+    *{box-sizing:border-box;}
+    html,body{margin:0;padding:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+    @keyframes dgFadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes dgSpin{to{transform:rotate(360deg);}}
+    input[type="date"]{font-family:var(--dg-font-body);}
+    ::selection{background:var(--dg-ink);color:var(--dg-paper);}
+    @media print {
+      .dg-noprint{display:none !important;}
+    }
+    @media (max-width:720px){
+      .dg-pkg-row{flex-direction:column !important;}
+      .dg-addon-grid{grid-template-columns:1fr !important;}
+    }
+  </style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:var(--dg-paper);font-family:var(--dg-font-body);color:var(--dg-ink);display:flex;flex-direction:column;">
+
+  <div class="dg-noprint" style="padding:22px clamp(20px,5vw,80px) 0;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);">Step {{ step }} of 7</div>
+      <img src="assets/star-mark-dark.png" alt="Design Garage" style="height:15px;width:auto;opacity:0.55;"/>
+    </div>
+    <div style="height:2px;background:var(--dg-ink-15);width:100%;">
+      <div style="height:2px;background:var(--dg-ink);width:{{ progressPercent }}%;transition:width 0.4s cubic-bezier(0.22,1,0.36,1);"></div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:clamp(36px,7vw,72px) clamp(20px,5vw,80px) 56px;">
+    <div key="{{ step }}" style="width:100%;max-width:{{ contentMaxWidth }}px;margin:0 auto;animation:dgFadeUp 0.5s cubic-bezier(0.22,1,0.36,1);">
+
+      <sc-if value="{{ stepIs1 }}" hint-placeholder-val="{{ true }}">
+        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:clamp(8px,4vw,40px);">
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);">Website Planning Guide</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-0.01em;margin:0;max-width:720px;text-wrap:balance;">Let&rsquo;s Build the Right Website for Your Business</h1>
+          <div style="font-size:18px;line-height:1.7;color:var(--dg-ink-70);display:flex;flex-direction:column;gap:16px;max-width:560px;">
+            <p style="margin:0;">Congrats on taking this next step for your business!</p>
+            <p style="margin:0;">This short website planner will help us nail down exactly what you need, choose the right package, and make sure nothing important is missed before your project begins.</p>
+            <p style="margin:0;">It should only take a few minutes.</p>
+          </div>
+          <button type="button" onClick="{{ goNext }}" aria-label="Continue" style="margin-top:6px;background:none;border:none;padding:8px;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;">Continue &rarr;</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs2 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">The Process</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;">Here&rsquo;s How It Works</h1>
+          <div style="display:flex;flex-direction:column;margin-top:36px;">
+            <div style="border-top:1px solid var(--dg-ink-15);"></div>
+            <sc-for list="{{ howItWorks }}" as="item" hint-placeholder-count="4">
+              <div style="display:flex;gap:clamp(20px,4vw,36px);padding:30px 0;border-bottom:1px solid var(--dg-ink-15);">
+                <div style="font-family:var(--dg-font-display);font-weight:300;font-size:40px;color:var(--dg-ink-35);min-width:64px;line-height:1;">{{ item.num }}</div>
+                <div>
+                  <div style="font:600 15px var(--dg-font-body);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">{{ item.title }}</div>
+                  <div style="font-size:16px;line-height:1.65;color:var(--dg-ink-70);max-width:520px;">{{ item.desc }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div class="dg-noprint" style="display:flex;align-items:center;justify-content:space-between;margin-top:44px;">
+            <button type="button" onClick="{{ goBack }}" style="background:transparent;color:var(--dg-ink-70);border:none;padding:14px 4px;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">&larr; Back</button>
+            <button type="button" onClick="{{ goNext }}" style="background:var(--dg-ink);color:var(--dg-paper);border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:0;" style-hover="background:transparent;color:var(--dg-ink);">Choose My Package</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs3 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">Signature Services</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;">Choose Your Website Package</h1>
+          <p style="font-size:16px;line-height:1.65;color:var(--dg-ink-70);max-width:600px;margin:0 0 36px;">Select the option that best fits your business. You&rsquo;ll be able to customize your package with add-ons on the next page.</p>
+
+          <div class="dg-pkg-row" style="display:flex;gap:24px;align-items:stretch;">
+            <label style="flex:1;display:flex;flex-direction:column;gap:18px;padding:32px;cursor:pointer;border:2px solid {{ standardBorderColor }};background:{{ standardBg }};transition:border-color 0.3s ease,background 0.3s ease;">
+              <input type="radio" name="dg-package" checked="{{ standardSelected }}" onChange="{{ selectStandard }}" style="position:absolute;opacity:0;width:1px;height:1px;" aria-label="Select Standard Business Website"/>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;color:var(--dg-ink-55);">Standard Website</div>
+                <div style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dg-ink);display:flex;align-items:center;justify-content:center;flex:none;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--dg-ink);opacity:{{ standardDotOpacity }};"></div>
+                </div>
+              </div>
+              <div style="font-family:var(--dg-font-display);font-weight:300;font-size:28px;line-height:1.15;">Standard Business Website</div>
+              <div style="font-size:15px;line-height:1.6;color:var(--dg-ink-70);">Best for service-based businesses &mdash; think fitness studios, real estate agents, beauty and wellness services, consultants, and local businesses.</div>
+              <div style="border-top:1px solid var(--dg-ink-15);margin:4px 0 0;"></div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ standardIncludes }}" as="line" hint-placeholder-count="6">
+                  <div style="font-size:14.5px;line-height:1.5;color:var(--dg-ink-90);display:flex;gap:8px;"><span style="color:var(--dg-ink-35);">&mdash;</span>{{ line }}</div>
+                </sc-for>
+              </div>
+              <div style="margin-top:8px;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);">Investment</div>
+              <div style="font-family:var(--dg-font-display);font-weight:300;font-size:22px;">{{ standardPriceLabel }}</div>
+              <div style="margin-top:10px;text-align:center;padding:14px;border:1px solid {{ standardBorderColor }};font:600 12px var(--dg-font-body);letter-spacing:0.12em;text-transform:uppercase;background:{{ standardSelectBg }};color:{{ standardSelectFg }};transition:all 0.25s ease;">Select Standard Website</div>
+            </label>
+
+            <label style="flex:1;display:flex;flex-direction:column;gap:18px;padding:32px;cursor:pointer;border:2px solid {{ ecommerceBorderColor }};background:{{ ecommerceBg }};transition:border-color 0.3s ease,background 0.3s ease;">
+              <input type="radio" name="dg-package" checked="{{ ecommerceSelected }}" onChange="{{ selectEcommerce }}" style="position:absolute;opacity:0;width:1px;height:1px;" aria-label="Select Ecommerce Website"/>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;color:var(--dg-ink-55);">Ecommerce Website</div>
+                <div style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dg-ink);display:flex;align-items:center;justify-content:center;flex:none;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--dg-ink);opacity:{{ ecommerceDotOpacity }};"></div>
+                </div>
+              </div>
+              <div style="font-family:var(--dg-font-display);font-weight:300;font-size:28px;line-height:1.15;">Ecommerce Website</div>
+              <div style="font-size:15px;line-height:1.6;color:var(--dg-ink-70);">Best for product-based businesses selling online &mdash; think apparel, beauty and skincare, home goods, food and beverage, or digital downloads.</div>
+              <div style="border-top:1px solid var(--dg-ink-15);margin:4px 0 0;"></div>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ ecommerceIncludes }}" as="line" hint-placeholder-count="6">
+                  <div style="font-size:14.5px;line-height:1.5;color:var(--dg-ink-90);display:flex;gap:8px;"><span style="color:var(--dg-ink-35);">&mdash;</span>{{ line }}</div>
+                </sc-for>
+              </div>
+              <div style="margin-top:8px;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);">Investment</div>
+              <div style="font-family:var(--dg-font-display);font-weight:300;font-size:22px;">{{ ecommercePriceLabel }}</div>
+              <div style="margin-top:10px;text-align:center;padding:14px;border:1px solid {{ ecommerceBorderColor }};font:600 12px var(--dg-font-body);letter-spacing:0.12em;text-transform:uppercase;background:{{ ecommerceSelectBg }};color:{{ ecommerceSelectFg }};transition:all 0.25s ease;">Select Ecommerce Website</div>
+            </label>
+          </div>
+
+          <p style="font-size:14px;color:var(--dg-ink-55);margin:24px 0 0;">Need more pages or additional functionality? You&rsquo;ll be able to select add-ons on the next page.</p>
+
+          <sc-if value="{{ showPackageError }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:14px;color:var(--dg-orange);margin:14px 0 0;">Please select a package to continue.</p>
+          </sc-if>
+
+          <div class="dg-noprint" style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;">
+            <button type="button" onClick="{{ goBack }}" style="background:transparent;color:var(--dg-ink-70);border:none;padding:14px 4px;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">&larr; Back</button>
+            <button type="button" onClick="{{ goNext }}" style="background:{{ step3ContinueBg }};color:{{ step3ContinueFg }};border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:0;">Continue to Add-Ons</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs4 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">Make It Yours</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 14px;">Customize Your Website</h1>
+          <p style="font-size:16px;line-height:1.65;color:var(--dg-ink-70);max-width:600px;margin:0 0 32px;">Add-ons are quoted individually. Please add more details about each add-on you&rsquo;ve selected below.</p>
+
+          <sc-for list="{{ addonCategories }}" as="cat" hint-placeholder-count="4">
+            <div style="border-top:1px solid var(--dg-ink-15);">
+              <button type="button" onClick="{{ cat.toggle }}" style="width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:22px 0;text-align:left;">
+                <span style="font:600 15px var(--dg-font-body);text-transform:uppercase;letter-spacing:0.06em;">{{ cat.title }}</span>
+                <span style="display:flex;align-items:center;gap:14px;">
+                  <sc-if value="{{ cat.hasSelections }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);">{{ cat.selectedCount }} selected</span>
+                  </sc-if>
+                  <span style="font-size:20px;color:var(--dg-ink-55);width:16px;text-align:center;">{{ cat.toggleGlyph }}</span>
+                </span>
+              </button>
+              <sc-if value="{{ cat.open }}" hint-placeholder-val="{{ true }}">
+                <div class="dg-addon-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding-bottom:28px;">
+                  <sc-for list="{{ cat.items }}" as="it" hint-placeholder-count="6">
+                    <label style="display:flex;align-items:center;gap:12px;padding:16px 18px;border:1px solid {{ it.borderColor }};background:{{ it.bg }};cursor:pointer;transition:all 0.2s ease;">
+                      <input type="checkbox" checked="{{ it.selected }}" onChange="{{ it.toggle }}" style="position:absolute;opacity:0;width:1px;height:1px;" aria-label="{{ it.label }}"/>
+                      <span style="flex:none;width:18px;height:18px;border:1.5px solid var(--dg-ink);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--dg-paper);background:{{ it.checkBg }};">{{ it.checkGlyph }}</span>
+                      <span style="font-size:14.5px;line-height:1.4;">{{ it.label }}</span>
+                    </label>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="border-top:1px solid var(--dg-ink-15);"></div>
+
+          <div style="margin-top:32px;">
+            <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Tell us more about the add-ons you selected</label>
+            <textarea value="{{ addonsNotes }}" onChange="{{ setAddonsNotes }}" rows="4" placeholder="Share any details that will help us quote each add-on accurately&hellip;" style="width:100%;padding:16px;font:16px/1.6 var(--dg-font-body);color:var(--dg-ink);border:1px solid var(--dg-ink-15);background:var(--dg-paper);border-radius:0;resize:vertical;"></textarea>
+          </div>
+
+          <div class="dg-noprint" style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;">
+            <button type="button" onClick="{{ goBack }}" style="background:transparent;color:var(--dg-ink-70);border:none;padding:14px 4px;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">&larr; Back</button>
+            <button type="button" onClick="{{ goNext }}" style="background:var(--dg-ink);color:var(--dg-paper);border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:0;" style-hover="background:transparent;color:var(--dg-ink);">Continue</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs5 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">Project Timeline</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 16px;">Tell Us About Your Timeline</h1>
+          <p style="font-size:16px;line-height:1.65;color:var(--dg-ink-70);max-width:600px;margin:0 0 32px;">Website design typically takes 2&ndash;4 weeks, depending on revisions and the complexity of your project.</p>
+
+          <div style="display:flex;flex-direction:column;gap:32px;">
+            <div>
+              <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Requested Start Date</label>
+              <input type="date" value="{{ startDate }}" onChange="{{ setStartDate }}" style="width:100%;max-width:320px;padding:14px 16px;font:16px var(--dg-font-body);color:var(--dg-ink);border:1px solid {{ startDateBorder }};background:var(--dg-paper);border-radius:0;"/>
+              <p style="font-size:13.5px;color:var(--dg-ink-55);margin:10px 0 0;line-height:1.5;">Start dates are subject to availability and will be confirmed before your deposit is paid.</p>
+              <sc-if value="{{ errors.startDate }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">This field is required.</p></sc-if>
+            </div>
+
+            <div>
+              <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Desired Launch Date</label>
+              <input type="date" value="{{ launchDate }}" onChange="{{ setLaunchDate }}" style="width:100%;max-width:320px;padding:14px 16px;font:16px var(--dg-font-body);color:var(--dg-ink);border:1px solid {{ launchDateBorder }};background:var(--dg-paper);border-radius:0;"/>
+              <sc-if value="{{ errors.launchDate }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">This field is required.</p></sc-if>
+            </div>
+
+            <div>
+              <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Do you already have established branding?</label>
+              <p style="font-size:13.5px;color:var(--dg-ink-55);margin:0 0 14px;line-height:1.5;">This includes your logo, colors, fonts and licenses, and brand photos.</p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <sc-for list="{{ brandingOptions }}" as="opt" hint-placeholder-count="4">
+                  <label style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid {{ opt.borderColor }};background:{{ opt.bg }};cursor:pointer;transition:all 0.2s ease;">
+                    <input type="radio" name="dg-branding" checked="{{ opt.selected }}" onChange="{{ opt.select }}" style="position:absolute;opacity:0;width:1px;height:1px;" aria-label="{{ opt.label }}"/>
+                    <span style="flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--dg-ink);display:flex;align-items:center;justify-content:center;">
+                      <span style="width:9px;height:9px;border-radius:50%;background:var(--dg-ink);opacity:{{ opt.dotOpacity }};"></span>
+                    </span>
+                    <span style="font-size:15px;">{{ opt.label }}</span>
+                  </label>
+                </sc-for>
+              </div>
+              <sc-if value="{{ errors.branding }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">Please choose one option.</p></sc-if>
+            </div>
+
+            <div>
+              <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Upload Your Current Brand Assets</label>
+              <p style="font-size:13.5px;color:var(--dg-ink-55);margin:0 0 14px;line-height:1.5;max-width:560px;">Please upload any existing logos, brand guidelines, fonts, color palettes, photography, product images, or other visual assets you&rsquo;d like us to review.</p>
+              <label style="display:flex;align-items:center;justify-content:center;padding:28px;border:1px dashed var(--dg-ink-35);cursor:pointer;text-align:center;">
+                <span style="font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-70);">+ Upload Files (PDF, PNG, JPG, ZIP, SVG, AI)</span>
+                <input type="file" multiple="{{ true }}" accept=".pdf,.png,.jpg,.jpeg,.zip,.svg,.ai" onChange="{{ handleFiles }}" style="position:absolute;opacity:0;width:1px;height:1px;"/>
+              </label>
+              <sc-if value="{{ hasFiles }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+                  <sc-for list="{{ files }}" as="f" hint-placeholder-count="2">
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--dg-bone);font-size:13.5px;">
+                      <span>{{ f.name }}</span>
+                      <button type="button" onClick="{{ f.remove }}" aria-label="Remove file" style="background:none;border:none;cursor:pointer;color:var(--dg-ink-55);font-size:15px;">&times;</button>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <div>
+              <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Anything Else We Should Know?</label>
+              <p style="font-size:13.5px;color:var(--dg-ink-55);margin:0 0 12px;line-height:1.5;">Tell us about any special functionality, website inspiration, deadlines, concerns, or ideas you have for the project.</p>
+              <textarea value="{{ notes }}" onChange="{{ setNotes }}" rows="4" placeholder="Tell us more&hellip;" style="width:100%;padding:16px;font:16px/1.6 var(--dg-font-body);color:var(--dg-ink);border:1px solid var(--dg-ink-15);background:var(--dg-paper);border-radius:0;resize:vertical;"></textarea>
+            </div>
+          </div>
+
+          <div class="dg-noprint" style="display:flex;align-items:center;justify-content:space-between;margin-top:44px;">
+            <button type="button" onClick="{{ goBack }}" style="background:transparent;color:var(--dg-ink-70);border:none;padding:14px 4px;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">&larr; Back</button>
+            <button type="button" onClick="{{ goNext }}" style="background:var(--dg-ink);color:var(--dg-paper);border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:0;" style-hover="background:transparent;color:var(--dg-ink);">Review My Selections</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs6 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font:600 11px var(--dg-font-body);letter-spacing:0.22em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">Almost There</div>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 28px;">Review Your Website Plan</h1>
+
+          <div style="margin-bottom:32px;">
+            <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:16px;">Where should we send your final quote?</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+              <div>
+                <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Your Name</label>
+                <input type="text" value="{{ contactName }}" onChange="{{ setContactName }}" placeholder="Jane Doe" style="width:100%;padding:14px 16px;font:16px var(--dg-font-body);color:var(--dg-ink);border:1px solid {{ contactNameBorder }};background:var(--dg-paper);border-radius:0;"/>
+                <sc-if value="{{ errors.contactName }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">This field is required.</p></sc-if>
+              </div>
+              <div>
+                <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Business Name</label>
+                <input type="text" value="{{ businessName }}" onChange="{{ setBusinessName }}" placeholder="Your business name" style="width:100%;padding:14px 16px;font:16px var(--dg-font-body);color:var(--dg-ink);border:1px solid {{ businessNameBorder }};background:var(--dg-paper);border-radius:0;"/>
+                <sc-if value="{{ errors.businessName }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">This field is required.</p></sc-if>
+              </div>
+              <div>
+                <label style="display:block;font:600 12px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:10px;">Best Email for Your Final Quote</label>
+                <input type="email" value="{{ contactEmail }}" onChange="{{ setContactEmail }}" placeholder="you@business.com" style="width:100%;padding:14px 16px;font:16px var(--dg-font-body);color:var(--dg-ink);border:1px solid {{ contactEmailBorder }};background:var(--dg-paper);border-radius:0;"/>
+                <sc-if value="{{ errors.contactEmail }}" hint-placeholder-val="{{ false }}"><p style="font-size:13.5px;color:var(--dg-orange);margin:8px 0 0;">Please enter a valid email.</p></sc-if>
+              </div>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--dg-ink-15);background:var(--dg-bone);padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;">
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--dg-ink-15);">
+              <div>
+                <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:6px;">Package</div>
+                <div style="font-family:var(--dg-font-display);font-weight:300;font-size:22px;">{{ selectedPackageName }}</div>
+                <div style="font-size:14px;color:var(--dg-ink-55);margin-top:4px;">{{ selectedPackagePriceLabel }}</div>
+              </div>
+              <button type="button" class="dg-noprint" onClick="{{ editPackage }}" style="background:none;border:none;cursor:pointer;font:600 12px var(--dg-font-body);letter-spacing:0.08em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:3px;flex:none;">Edit</button>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--dg-ink-15);">
+              <div>
+                <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:8px;">Add-Ons</div>
+                <sc-if value="{{ hasAddons }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:4px;">
+                    <sc-for list="{{ selectedAddonsList }}" as="a" hint-placeholder-count="3">
+                      <div style="font-size:15px;">{{ a }}</div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ hasAddons }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size:15px;color:var(--dg-ink-55);">No add-ons selected</div>
+                </sc-if>
+              </div>
+              <button type="button" class="dg-noprint" onClick="{{ editAddons }}" style="background:none;border:none;cursor:pointer;font:600 12px var(--dg-font-body);letter-spacing:0.08em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:3px;flex:none;">Edit</button>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--dg-ink-15);">
+              <div>
+                <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:8px;">Timeline &amp; Branding</div>
+                <div style="font-size:15px;line-height:1.7;">
+                  <div>Start date: {{ startDateDisplay }}</div>
+                  <div>Launch date: {{ launchDateDisplay }}</div>
+                  <div>Branding: {{ brandingDisplay }}</div>
+                </div>
+              </div>
+              <button type="button" class="dg-noprint" onClick="{{ editTimeline }}" style="background:none;border:none;cursor:pointer;font:600 12px var(--dg-font-body);letter-spacing:0.08em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:3px;flex:none;">Edit</button>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--dg-ink-15);">
+              <div>
+                <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:8px;">Uploaded Files</div>
+                <div style="font-size:15px;">{{ fileNamesDisplay }}</div>
+              </div>
+              <button type="button" class="dg-noprint" onClick="{{ editTimeline }}" style="background:none;border:none;cursor:pointer;font:600 12px var(--dg-font-body);letter-spacing:0.08em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:3px;flex:none;">Edit</button>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-top:22px;">
+              <div>
+                <div style="font:600 11px var(--dg-font-body);letter-spacing:0.1em;text-transform:uppercase;color:var(--dg-ink-55);margin-bottom:8px;">Additional Notes</div>
+                <div style="font-size:15px;line-height:1.6;max-width:520px;">{{ notesDisplay }}</div>
+              </div>
+              <button type="button" class="dg-noprint" onClick="{{ editTimeline }}" style="background:none;border:none;cursor:pointer;font:600 12px var(--dg-font-body);letter-spacing:0.08em;text-transform:uppercase;color:var(--dg-ink);text-decoration:underline;text-underline-offset:3px;flex:none;">Edit</button>
+            </div>
+          </div>
+
+          <p style="font-size:13.5px;line-height:1.6;color:var(--dg-ink-55);margin:22px 0 0;max-width:640px;">Please review your selections before submitting. Your final quote may change based on the complexity of your requested pages, functionality, integrations, and project timeline.</p>
+
+          <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:14.5px;color:var(--dg-orange);margin:18px 0 0;">Your plan wasn&rsquo;t submitted. Please try again &mdash; you won&rsquo;t lose any of your selections.</p>
+          </sc-if>
+
+          <div class="dg-noprint" style="display:flex;align-items:center;justify-content:space-between;margin-top:40px;flex-wrap:wrap;gap:16px;">
+            <div style="display:flex;gap:24px;align-items:center;">
+              <button type="button" onClick="{{ goBack }}" style="background:transparent;color:var(--dg-ink-70);border:none;padding:14px 0;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">Go Back</button>
+              <button type="button" onClick="{{ printPage }}" style="background:transparent;color:var(--dg-ink-55);border:none;padding:14px 0;font:600 12px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Print Summary</button>
+            </div>
+            <button type="button" onClick="{{ submitPlan }}" disabled="{{ isSubmitting }}" style="background:{{ submitBg }};color:var(--dg-paper);border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border-radius:0;min-width:220px;">{{ submitLabel }}</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ stepIs7 }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:clamp(8px,4vw,40px);">
+          <img src="assets/star-mark-dark.png" alt="" style="height:26px;width:auto;"/>
+          <h1 style="font-family:var(--dg-font-display);font-weight:300;font-size:clamp(36px,6vw,60px);line-height:1.08;margin:0;">Thank You!</h1>
+          <div style="font-size:18px;line-height:1.7;color:var(--dg-ink-70);display:flex;flex-direction:column;gap:16px;max-width:560px;">
+            <p style="margin:0;">We&rsquo;ve received your website selections and project details.</p>
+            <p style="margin:0;">We&rsquo;ll review everything to confirm the final scope, timeline, and availability. Once the details are confirmed, you&rsquo;ll receive your final quote and deposit invoice to officially reserve your project.</p>
+            <p style="margin:0;">Your requested start date is not officially reserved until the deposit has been paid and your agreement has been signed.</p>
+            <p style="margin:0;">We&rsquo;re excited to learn more about your business and bring your new website to life!</p>
+          </div>
+          <a href="https://design-garage-xx.com/" style="margin-top:12px;background:var(--dg-ink);color:var(--dg-paper);border:1px solid var(--dg-ink);padding:17px 40px;font:600 13px var(--dg-font-body);letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;" style-hover="background:transparent;color:var(--dg-ink);">Return to Design Garage</a>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+
+/* ============================================================
+   CENTRAL CONFIGURATION
+   Edit all quiz copy, pricing, packages, and add-ons here.
+   ============================================================ */
+// =====================================================================
+// FORM SUBMISSION
+// This quiz submits entirely in the background to a Vercel serverless
+// function at /api/submit (see api/submit.js), which emails the full
+// submission to Design Garage using Resend. Nothing is ever redirected,
+// embedded, or shown to the client except this planner and its own
+// Thank You step. See api/submit.js and the project README for the
+// account setup (Resend API key + destination email) this depends on.
+// =====================================================================
+
+const DG_CONFIG = {
+  howItWorks: [
+    { num: "01", title: "Choose Your Website Package", desc: "Select the website option that best fits your business and what you need the website to do." },
+    { num: "02", title: "Customize Your Project", desc: "Add any extra pages, features, or support your website may need." },
+    { num: "03", title: "Share Your Timeline", desc: "Tell us when you\u2019d like to begin, your ideal launch date, and anything else we should know." },
+    { num: "04", title: "Receive Your Final Quote", desc: "We\u2019ll review your selections, confirm the scope, and send your final quote and deposit invoice." }
+  ],
+  packages: {
+    standard: {
+      name: "Standard Business Website",
+      includes: [
+        "Custom website design",
+        "Up to 5 core website pages",
+        "Mobile and desktop design",
+        "Strategic page layout",
+        "Contact or inquiry form",
+        "Copywriting prompts",
+        "Stock photo sourcing that aligns with your branding",
+        "Basic SEO setup",
+        "Domain connection",
+        "Mobile optimization",
+        "Two rounds of revisions",
+        "Website launch support",
+        "Recorded website walkthrough"
+      ],
+      price: "$6,800"
+    },
+    ecommerce: {
+      name: "Ecommerce Website",
+      includes: [
+        "Custom ecommerce website design",
+        "Up to 5 core website pages",
+        "Online shop setup",
+        "Up to 8 product uploads",
+        "Product page design",
+        "Collection page design",
+        "Shopping cart and checkout setup",
+        "Mobile and desktop design",
+        "Copywriting prompts",
+        "Stock photo sourcing that aligns with your branding",
+        "Basic SEO setup",
+        "Domain connection",
+        "Two rounds of revisions",
+        "Website launch support",
+        "Recorded website walkthrough"
+      ],
+      price: "$8,800"
+    }
+  },
+  addonCategories: [
+    {
+      id: "pages", title: "Additional Website Pages", ecommerceOnly: false,
+      items: [
+        { id: "add_page", label: "Additional standard page", price: 250 },
+        { id: "portfolio_page", label: "Portfolio or case study page", price: 300 },
+        { id: "faq_page", label: "FAQ page", price: 150 },
+        { id: "team_page", label: "Team page", price: 200 },
+        { id: "blog_setup", label: "Blog setup", price: 350 }
+      ]
+    },
+    {
+      id: "features", title: "Website Features", ecommerceOnly: false,
+      items: [
+        { id: "booking", label: "Online booking system", price: 400 },
+        { id: "newsletter", label: "Newsletter signup integration", price: 150 },
+        { id: "membership", label: "Membership area", price: 750 },
+        { id: "advanced_form", label: "Advanced contact or application form", price: 300 },
+        { id: "animations", label: "Advanced animations", price: 350 }
+      ]
+    },
+    {
+      id: "ecommerce", title: "Ecommerce Add-Ons", ecommerceOnly: true,
+      items: [
+        { id: "subscriptions", label: "Product subscription setup", price: 400 },
+        { id: "digital_products", label: "Digital product setup", price: 300 },
+        { id: "discount_codes", label: "Discount code setup", price: 150 },
+        { id: "abandoned_cart", label: "Abandoned cart setup", price: 250 },
+        { id: "reviews", label: "Product review integration", price: 200 }
+      ]
+    },
+    {
+      id: "creative", title: "Creative Support", ecommerceOnly: false,
+      items: [
+        { id: "marketing_collateral", label: "Marketing collateral", price: 500 },
+        { id: "brand_imagery", label: "Custom brand imagery", price: 500 },
+        { id: "brand_refresh", label: "Logo or brand refresh", price: 450 },
+        { id: "social_templates", label: "Social media templates", price: 350 },
+        { id: "pitch_deck", label: "Pitch deck", price: 600 },
+        { id: "ai_product_photography", label: "AI product photography", price: 300 },
+        { id: "ai_personal_photography", label: "AI personal brand photography", price: 300 }
+      ]
+    }
+  ],
+  brandingOptions: [
+    { id: "complete", label: "Yes, my branding is complete" },
+    { id: "needs_updates", label: "I have branding, but it may need some updates" },
+    { id: "need_branding", label: "No, I also need branding" },
+    { id: "not_sure", label: "I\u2019m not sure" }
+  ]
+};
+
+class Component extends DCLogic {
+  state = {
+    step: 1,
+    pkg: null,
+    addons: {},
+    addonsNotes: "",
+    startDate: "",
+    launchDate: "",
+    contactName: "",
+    businessName: "",
+    contactEmail: "",
+    branding: null,
+    files: [],
+    notes: "",
+    collapsedCats: {},
+    errors: {},
+    submitStatus: "idle" // idle | loading | success | error
+  };
+
+  goNext = () => {
+    const errors = this.validateStep(this.state.step);
+    if (Object.keys(errors).length) {
+      this.setState({ errors });
+      return;
+    }
+    this.setState((s) => ({ step: Math.min(7, s.step + 1), errors: {} }));
+    if (typeof window !== "undefined") window.scrollTo(0, 0);
+  };
+
+  goBack = () => {
+    this.setState((s) => ({ step: Math.max(1, s.step - 1), errors: {} }));
+    if (typeof window !== "undefined") window.scrollTo(0, 0);
+  };
+
+  jumpToStep = (n) => {
+    this.setState({ step: n, errors: {} });
+    if (typeof window !== "undefined") window.scrollTo(0, 0);
+  };
+
+  validateStep(step) {
+    const errors = {};
+    if (step === 3 && !this.state.pkg) errors.pkg = true;
+    if (step === 5) {
+      if (!this.state.startDate) errors.startDate = true;
+      if (!this.state.launchDate) errors.launchDate = true;
+      if (!this.state.branding) errors.branding = true;
+    }
+    if (step === 6) {
+      if (!this.state.contactName.trim()) errors.contactName = true;
+      if (!this.state.businessName.trim()) errors.businessName = true;
+      if (!this.state.contactEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.contactEmail.trim())) errors.contactEmail = true;
+    }
+    return errors;
+  }
+
+  selectPackage = (id) => () => {
+    this.setState((s) => ({ pkg: id, errors: { ...s.errors, pkg: undefined } }));
+  };
+
+  toggleAddon = (id) => () => {
+    this.setState((s) => ({ addons: { ...s.addons, [id]: !s.addons[id] } }));
+  };
+
+  toggleCategory = (id) => () => {
+    this.setState((s) => ({ collapsedCats: { ...s.collapsedCats, [id]: !s.collapsedCats[id] } }));
+  };
+
+  selectBranding = (id) => () => {
+    this.setState((s) => ({ branding: id, errors: { ...s.errors, branding: undefined } }));
+  };
+
+  setField = (key) => (e) => {
+    const val = e.target.value;
+    this.setState((s) => ({ [key]: val, errors: { ...s.errors, [key]: undefined } }));
+  };
+
+  // Attaching small files directly to the notification email (via Resend)
+  // makes the largest single "file included" experience possible without
+  // extra storage infrastructure. Vercel serverless functions cap request
+  // bodies at ~4.5MB, so we only read files under 4MB as base64 for actual
+  // attachment; larger files still show up by name in the email, flagged
+  // as not attached.
+  MAX_ATTACH_BYTES = 4 * 1024 * 1024;
+
+  fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result || "";
+        const base64 = String(result).split(",").pop();
+        resolve(base64);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  handleFiles = async (e) => {
+    const incomingRaw = Array.from(e.target.files || []);
+    e.target.value = "";
+    const alreadyAttachedBytes = this.state.files.reduce((sum, f) => sum + (f.attached ? f.size : 0), 0);
+    let runningBytes = alreadyAttachedBytes;
+    const incoming = [];
+    for (const file of incomingRaw) {
+      const canAttach = file.size <= this.MAX_ATTACH_BYTES && runningBytes + file.size <= this.MAX_ATTACH_BYTES * 3;
+      let base64 = null;
+      if (canAttach) {
+        try {
+          base64 = await this.fileToBase64(file);
+          runningBytes += file.size;
+        } catch (err) {
+          base64 = null;
+        }
+      }
+      incoming.push({ name: file.name, size: file.size, base64, attached: !!base64 });
+    }
+    this.setState((s) => ({ files: [...s.files, ...incoming] }));
+  };
+
+  removeFile = (idx) => () => {
+    this.setState((s) => ({ files: s.files.filter((_, i) => i !== idx) }));
+  };
+
+  printPage = () => {
+    if (typeof window !== "undefined") window.print();
+  };
+
+  buildSubmissionPayload() {
+    const s = this.state;
+    const selectedAddonLabels = [];
+    DG_CONFIG.addonCategories.forEach((cat) => {
+      cat.items.forEach((it) => {
+        if (s.addons[it.id]) selectedAddonLabels.push(it.label);
+      });
+    });
+    const brandingOpt = DG_CONFIG.brandingOptions.find((o) => o.id === s.branding);
+    return {
+      contactName: s.contactName,
+      businessName: s.businessName,
+      contactEmail: s.contactEmail,
+      package: s.pkg || "",
+      packageName: s.pkg ? DG_CONFIG.packages[s.pkg].name : "",
+      addons: selectedAddonLabels,
+      addonsNotes: s.addonsNotes,
+      startDate: s.startDate,
+      launchDate: s.launchDate,
+      branding: s.branding || "",
+      brandingLabel: brandingOpt ? brandingOpt.label : "",
+      notes: s.notes,
+      files: s.files.map((f) => ({ name: f.name, size: f.size, base64: f.attached ? f.base64 : null }))
+    };
+  }
+
+  // =====================================================================
+  // CONNECT FORM SUBMISSION HERE
+  // Posts the full submission to our own Vercel serverless function at
+  // /api/submit, which emails it via Resend. Nothing here talks to a
+  // third-party form product — the request never leaves our origin from
+  // the client's point of view, and nothing is shown to the client except
+  // this planner's own success/error states.
+  // =====================================================================
+  submitPlan = async () => {
+    if (this.state.submitStatus === "loading") return;
+    const errors = this.validateStep(6);
+    if (Object.keys(errors).length) {
+      this.setState({ errors });
+      return;
+    }
+    this.setState({ submitStatus: "loading", errors: {} });
+
+    try {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(this.buildSubmissionPayload())
+      });
+      if (!res.ok) throw new Error("Request failed with status " + res.status);
+      this.setState({ submitStatus: "success", step: 7 });
+      if (typeof window !== "undefined") window.scrollTo(0, 0);
+    } catch (err) {
+      this.setState({ submitStatus: "error" });
+    }
+  };
+
+  formatDate(val) {
+    if (!val) return "\u2014";
+    const d = new Date(val + "T00:00:00");
+    if (isNaN(d.getTime())) return val;
+    return d.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const step = s.step;
+
+    const stepLabels = { 3: 900, 4: 860 };
+
+    const pkgSelected = (id) => s.pkg === id;
+    const standardSelected = pkgSelected("standard");
+    const ecommerceSelected = pkgSelected("ecommerce");
+
+    const activeColor = "var(--dg-ink)";
+    const idleColor = "var(--dg-ink-15)";
+
+    const addonCategories = DG_CONFIG.addonCategories
+      .filter((cat) => !cat.ecommerceOnly || s.pkg === "ecommerce")
+      .map((cat) => {
+        const items = cat.items.map((it) => {
+          const selected = !!s.addons[it.id];
+          return {
+            id: it.id,
+            label: it.label,
+            selected,
+            toggle: this.toggleAddon(it.id),
+            borderColor: selected ? activeColor : idleColor,
+            bg: selected ? "var(--dg-bone)" : "var(--dg-paper)",
+            checkBg: selected ? "var(--dg-ink)" : "var(--dg-paper)",
+            checkGlyph: selected ? "\u2713" : ""
+          };
+        });
+        const selectedCount = items.filter((it) => it.selected).length;
+        const open = !s.collapsedCats[cat.id];
+        return {
+          id: cat.id,
+          title: cat.title,
+          items,
+          hasSelections: selectedCount > 0,
+          selectedCount,
+          open,
+          toggleGlyph: open ? "\u2013" : "+",
+          toggle: this.toggleCategory(cat.id)
+        };
+      });
+
+    const brandingOptions = DG_CONFIG.brandingOptions.map((opt) => {
+      const selected = s.branding === opt.id;
+      return {
+        id: opt.id,
+        label: opt.label,
+        selected,
+        select: this.selectBranding(opt.id),
+        borderColor: selected ? activeColor : idleColor,
+        bg: selected ? "var(--dg-bone)" : "var(--dg-paper)",
+        dotOpacity: selected ? 1 : 0
+      };
+    });
+
+    const files = s.files.map((f, i) => ({ name: f.name, remove: this.removeFile(i) }));
+
+    const selectedAddonsList = [];
+    DG_CONFIG.addonCategories.forEach((cat) => {
+      cat.items.forEach((it) => {
+        if (s.addons[it.id]) selectedAddonsList.push(it.label);
+      });
+    });
+
+    const brandingLabel = (id) => {
+      const found = DG_CONFIG.brandingOptions.find((o) => o.id === id);
+      return found ? found.label : "\u2014";
+    };
+
+    const notesParts = [];
+    if (s.addonsNotes) notesParts.push(s.addonsNotes);
+    if (s.notes) notesParts.push(s.notes);
+
+    return {
+      step,
+      progressPercent: (step / 7) * 100,
+      contentMaxWidth: stepLabels[step] || 640,
+
+      stepIs1: step === 1,
+      stepIs2: step === 2,
+      stepIs3: step === 3,
+      stepIs4: step === 4,
+      stepIs5: step === 5,
+      stepIs6: step === 6,
+      stepIs7: step === 7,
+
+      goNext: this.goNext,
+      goBack: this.goBack,
+
+      howItWorks: DG_CONFIG.howItWorks,
+
+      standardSelected,
+      ecommerceSelected,
+      standardBorderColor: standardSelected ? activeColor : idleColor,
+      ecommerceBorderColor: ecommerceSelected ? activeColor : idleColor,
+      standardBg: standardSelected ? "var(--dg-bone)" : "var(--dg-paper)",
+      ecommerceBg: ecommerceSelected ? "var(--dg-bone)" : "var(--dg-paper)",
+      standardDotOpacity: standardSelected ? 1 : 0,
+      ecommerceDotOpacity: ecommerceSelected ? 1 : 0,
+      standardSelectBg: standardSelected ? "var(--dg-ink)" : "transparent",
+      ecommerceSelectBg: ecommerceSelected ? "var(--dg-ink)" : "transparent",
+      standardSelectFg: standardSelected ? "var(--dg-paper)" : "var(--dg-ink)",
+      ecommerceSelectFg: ecommerceSelected ? "var(--dg-paper)" : "var(--dg-ink)",
+      standardIncludes: DG_CONFIG.packages.standard.includes,
+      ecommerceIncludes: DG_CONFIG.packages.ecommerce.includes,
+      selectStandard: this.selectPackage("standard"),
+      selectEcommerce: this.selectPackage("ecommerce"),
+      showPackageError: !!s.errors.pkg,
+      step3ContinueBg: s.pkg ? "var(--dg-ink)" : "var(--dg-ink-15)",
+      step3ContinueFg: s.pkg ? "var(--dg-paper)" : "var(--dg-ink-55)",
+
+      addonCategories,
+      addonsNotes: s.addonsNotes,
+      setAddonsNotes: this.setField("addonsNotes"),
+
+      startDate: s.startDate,
+      launchDate: s.launchDate,
+      contactName: s.contactName,
+      businessName: s.businessName,
+      contactEmail: s.contactEmail,
+      setContactName: this.setField("contactName"),
+      setBusinessName: this.setField("businessName"),
+      setContactEmail: this.setField("contactEmail"),
+      contactNameBorder: s.errors.contactName ? "var(--dg-orange)" : "var(--dg-ink-15)",
+      businessNameBorder: s.errors.businessName ? "var(--dg-orange)" : "var(--dg-ink-15)",
+      contactEmailBorder: s.errors.contactEmail ? "var(--dg-orange)" : "var(--dg-ink-15)",
+      setStartDate: this.setField("startDate"),
+      setLaunchDate: this.setField("launchDate"),
+      startDateBorder: s.errors.startDate ? "var(--dg-orange)" : "var(--dg-ink-15)",
+      launchDateBorder: s.errors.launchDate ? "var(--dg-orange)" : "var(--dg-ink-15)",
+      errors: s.errors,
+      brandingOptions,
+      hasFiles: files.length > 0,
+      files,
+      handleFiles: this.handleFiles,
+      notes: s.notes,
+      setNotes: this.setField("notes"),
+
+      standardPriceLabel: "Starting at " + DG_CONFIG.packages.standard.price,
+      ecommercePriceLabel: "Starting at " + DG_CONFIG.packages.ecommerce.price,
+      selectedPackagePriceLabel: s.pkg ? "Starting at " + DG_CONFIG.packages[s.pkg].price : "\u2014",
+      selectedPackageName: s.pkg ? DG_CONFIG.packages[s.pkg].name : "\u2014",
+      hasAddons: selectedAddonsList.length > 0,
+      selectedAddonsList,
+      startDateDisplay: this.formatDate(s.startDate),
+      launchDateDisplay: this.formatDate(s.launchDate),
+      brandingDisplay: brandingLabel(s.branding),
+      fileNamesDisplay: files.length ? files.map((f) => f.name).join(", ") : "None uploaded",
+      notesDisplay: notesParts.length ? notesParts.join(" \u2014 ") : "None provided",
+      editPackage: () => this.jumpToStep(3),
+      editAddons: () => this.jumpToStep(4),
+      editTimeline: () => this.jumpToStep(5),
+      printPage: this.printPage,
+      submitPlan: this.submitPlan,
+      isSubmitting: s.submitStatus === "loading",
+      submitError: s.submitStatus === "error",
+      submitBg: s.submitStatus === "loading" ? "var(--dg-ink-35)" : "var(--dg-ink)",
+      submitLabel: s.submitStatus === "loading" ? "Submitting\u2026" : (s.submitStatus === "error" ? "Try Again" : "Submit My Website Plan")
+    };
+  }
+}
+
+</script>
+</body>
+</html>
